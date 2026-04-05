@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Preethi Akka 🖤</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+/* Layout */
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Text */
+.glow {
+    font-size: 50px;
+    text-shadow: 0 0 10px pink, 0 0 20px hotpink;
+}
+
+/* Input */
+input {
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+    text-align: center;
+}
+
+/* Button FIXED */
+button {
+    padding: 15px 30px;
+    border-radius: 30px;
+    border: none;
+    background: hotpink;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+}
+
+/* Sections */
+#countdown, #content {
+    display: none;
+}
+
+/* Photos */
+.photos img {
+    width: 150px;
+    border-radius: 15px;
+    margin: 10px;
+}
+
+/* Overlay */
+#overlay {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+/* Secret Box */
+#secretBox {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+
+    background: black;
+    padding: 25px;
+    border-radius: 20px;
+    border: 2px solid hotpink;
+
+    z-index: 101;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+/* Show */
+#secretBox.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<div id="start">
+    <h2>🖤 A Surprise for You...</h2>
+    <input id="name" placeholder="Enter your name">
+    <br><br>
+    <button onclick="startSurprise()">Unlock 🎁</button>
+</div>
+
+<div id="countdown">
+    <h2>🎁 Get Ready...</h2>
+    <h1 id="timer">3</h1>
+</div>
+
+<div id="content">
+    <h1 class="glow" id="typing"></h1>
+
+    <p>✨ I hope you get all the happiness you deserve 💖</p>
+    <p>🌟 Blast your new year... be your best... create memories 🎈</p>
+
+    <div class="photos">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+    </div>
+
+    <p>💫 Stay happy and blessed always 💕</p>
+
+    <br><br>
+    <button onclick="openMessage()">💌 Tap for something special</button>
+</div>
+
+</div>
+
+<!-- Overlay + Popup -->
+<div id="overlay" onclick="closeMessage()"></div>
+
+<div id="secretBox">
+    💖 You are kind-hearted and close to my heart 💕✨<br><br>
+    🌸 May our bond last forever 🤝💗<br><br>
+    🎉 Happy Birthday Preethi Akka 🎂💖
+</div>
+
+<script>
+let userName = "";
+
+/* Start */
+function startSurprise() {
+    userName = document.getElementById("name").value;
+
+    if(userName.trim() === "") {
+        alert("Enter your name 😊");
+        return;
+    }
+
+    document.getElementById("start").style.display = "none";
+
+    let count = 3;
+    let timer = document.getElementById("timer");
+    document.getElementById("countdown").style.display = "block";
+
+    let interval = setInterval(() => {
+        count--;
+        timer.innerHTML = count;
+
+        if(count === 0) {
+            clearInterval(interval);
+
+            document.getElementById("countdown").style.display = "none";
+            document.getElementById("content").style.display = "block";
+
+            startTyping();
+            playMusic();
+        }
+    }, 1000);
+}
+
+/* Typing */
+function startTyping() {
+    let text = "🎉 Happy Birthday " + "preethakka" + " 🎂";
+    let i = 0;
+
+    function type() {
+        if (i < text.length) {
+            document.getElementById("typing").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 70);
+        }
+    }
+    type();
+}
+
+/* Music */
+function playMusic() {
+    document.getElementById("music").play();
+}
+
+/* Popup */
+function openMessage() {
+    document.getElementById("overlay").style.display = "block";
+    let box = document.getElementById("secretBox");
+    box.style.display = "block";
+
+    setTimeout(() => {
+        box.classList.add("show");
+    }, 10);
+}
+
+function closeMessage() {
+    let box = document.getElementById("secretBox");
+    box.classList.remove("show");
+
+    setTimeout(() => {
+        box.style.display = "none";
+        document.getElementById("overlay").style.display = "none";
+    }, 300);
+}
+</script>
+
+</body>
+</html>
